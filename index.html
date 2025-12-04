@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Driven Cloud Security Threat Detection & Response System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            font-family: Arial, sans-serif;
+            --bg-main: #050816;
+            --bg-card: #101629;
+            --accent: #00c6ff;
+            --accent-soft: #1c2540;
+            --text-main: #f5f5f5;
+            --text-muted: #9aa3c4;
+            --danger: #ff4b6a;
+            --warning: #ffc857;
+            --success: #35e39a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #141c3c 0, #050816 50%, #02030a 100%);
+            color: var(--text-main);
+        }
+
+        .wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 70px 16px 24px;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: rgba(5, 8, 22, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #181f36;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+        .nav-links a:hover {
+            background: var(--accent-soft);
+            color: var(--text-main);
+        }
+
+        /* Cards / Sections */
+        .card {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 18px 18px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.55);
+            border: 1px solid #1c2340;
+        }
+
+        .hero {
+            text-align: left;
+            padding-top: 26px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+        }
+
+        p {
+            margin: 4px 0 10px;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .badge-row {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            background: var(--accent-soft);
+            color: #8fd5ff;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 10px 18px;
+            background: var(--accent);
+            color: #000;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+            font-size: 12px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-outline:active {
+            transform: scale(0.97);
+        }
+
+        ul {
+            padding-left: 18px;
+            margin: 6px 0 0;
+        }
+
+        li {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        /* Threat Console */
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .console-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            background: #141e33;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        #apiBox {
+            background: #040711;
+            color: #bdf7d3;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-family: "Consolas", "Courier New", monospace;
+            white-space: pre-wrap;
+            font-size: 12px;
+            border: 1px solid #242b4b;
+        }
+
+        .metrics-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .metric {
+            flex: 1 1 110px;
+            background: #0d1224;
+            border-radius: 10px;
+            padding: 8px 10px;
+            border: 1px solid #202849;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .metric-value {
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .metric-value.high {
+            color: var(--danger);
+        }
+
+        .metric-value.medium {
+            color: var(--warning);
+        }
+
+        .metric-value.low {
+            color: var(--success);
+        }
+
+        /* Reports section */
+        .report-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .report-item {
+            background: #0b0f20;
+            border-radius: 10px;
+            padding: 8px 10px;
+            border: 1px solid #202849;
+        }
+
+        .report-title {
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .report-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Contact section */
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-field label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .form-field input,
+        .form-field textarea {
+            background: #050816;
+            border-radius: 8px;
+            border: 1px solid #252e4f;
+            padding: 8px 10px;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        .form-field textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .contact-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .contact-meta strong {
+            color: var(--text-main);
+        }
+
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 10px 0 16px;
+            margin-top: 6px;
+        }
+
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 26px;
+            }
+            .wrapper {
+                padding-top: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<header class="top-nav">
+    <div class="logo">AI Cloud<span> Shield</span></div>
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#reports">Reports</a>
+        <a href="#contact">Contact Us</a>
+    </nav>
+</header>
+
+<div class="wrapper">
+
+    <!-- HOME / OVERVIEW -->
+    <section id="home" class="card hero">
+        <h1>AI Driven Cloud Security Threat Detection & Response System</h1>
+        <p>
+            Centralised console for monitoring cloud activity, detecting anomalies and prioritising
+            incident response using analytics-driven threat scoring.
+        </p>
+        <div class="badge-row">
+            <span class="badge">Cloud Security</span>
+            <span class="badge">Threat Analytics</span>
+            <span class="badge">Incident Response</span>
+        </div>
+        <br>
+        <a href="#analysis" class="btn-primary">Open Threat Analysis Console</a>
+        &nbsp;
+        <a href="#reports" class="btn-outline">View Security Reports</a>
+    </section>
+
+    <!-- PROJECT SUMMARY -->
+    <section class="card">
+        <h2>Platform Summary</h2>
+        <p>
+            The system ingests cloud event streams, authentication logs and API gateway traffic,
+            correlates them against behavioural baselines and generates prioritised security alerts.
+            The interface below showcases a sample analysis workflow that a security analyst can use
+            to review and respond to threats.
+        </p>
+        <ul>
+            <li>Normalises and aggregates cloud activity and access logs</li>
+            <li>Classifies events by severity and affected components</li>
+            <li>Highlights suspicious login patterns and abnormal API usage</li>
+            <li>Recommends response actions for high–risk incidents</li>
+        </ul>
+    </section>
+
+    <!-- THREAT ANALYSIS CONSOLE -->
+    <section id="analysis" class="card">
+        <div class="console-header">
+            <div>
+                <h2 style="margin-bottom:4px;">Threat Analysis Console</h2>
+                <span class="console-meta">Real-time view of analysed cloud security events</span>
+            </div>
+            <div class="status-pill">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusLabel">Status: Monitoring</span>
+            </div>
+        </div>
+
+        <div class="metrics-row">
+            <div class="metric">
+                <div class="metric-label">Active Alerts</div>
+                <div class="metric-value" id="metricAlerts">–</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Highest Severity</div>
+                <div class="metric-value" id="metricSeverity">–</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Last Analysis</div>
+                <div class="metric-value" id="metricTime">–</div>
+            </div>
+        </div>
+
+        <p style="margin-top:10px;">
+            Use the control below to run an analysis cycle on recent events and review the
+            structured response payload.
+        </p>
+
+        <button class="btn-primary" onclick="runAnalysis()">Run Analysis</button>
+
+        <div id="apiBox">
+{
+    "message": "Awaiting analysis request...",
+    "status": "IDLE"
+}
+        </div>
+    </section>
+
+    <!-- REPORTS SECTION -->
+    <section id="reports" class="card">
+        <h2>Security Reports</h2>
+        <p>
+            Consolidated view of recent security observations generated by the platform. These
+            summaries can be used for audit trails, compliance reporting and management reviews.
+        </p>
+
+        <div class="report-list">
+            <div class="report-item">
+                <div class="report-title">Cloud Authentication Anomaly Summary</div>
+                <div class="report-meta">
+                    Report ID: CS-2025-001 &nbsp;•&nbsp; Scope: Multi-region IAM<br>
+                    Key Findings: Spikes in failed logins from new geolocations, elevated access attempts outside standard business hours.
+                </div>
+            </div>
+            <div class="report-item">
+                <div class="report-title">API Gateway Threat Overview</div>
+                <div class="report-meta">
+                    Report ID: CS-2025-002 &nbsp;•&nbsp; Scope: Public APIs<br>
+                    Key Findings: High request volume from a limited IP range, suspicious payload patterns indicating probing behaviour.
+                </div>
+            </div>
+            <div class="report-item">
+                <div class="report-title">Cloud Workload Risk Posture</div>
+                <div class="report-meta">
+                    Report ID: CS-2025-003 &nbsp;•&nbsp; Scope: Compute & Containers<br>
+                    Key Findings: Exposed management ports, outdated images and misaligned security group configurations.
+                </div>
+            </div>
+        </div>
+
+        <br>
+        <button class="btn-outline">Export Summary (UI Only)</button>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="card">
+        <h2>Contact Us</h2>
+        <p>
+            For security operations, integration support or incident review requests, use the
+            contact panel below.
+        </p>
+
+        <div class="form-grid">
+            <div class="form-field">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your name">
+            </div>
+            <div class="form-field">
+                <label>Work Email</label>
+                <input type="email" placeholder="name@company.com">
+            </div>
+            <div class="form-field">
+                <label>Request Details</label>
+                <textarea placeholder="Brief description of your security query or incident."></textarea>
+            </div>
+        </div>
+
+        <br>
+        <button class="btn-primary">Submit Request (UI Only)</button>
+
+        <div class="contact-meta">
+            Primary contact: <strong>security.operations@example.com</strong><br>
+            Operations window: <strong>24×7 monitoring</strong>
+        </div>
+    </section>
+
+    <footer>
+        AI Driven Cloud Security Threat Detection & Response System – Security Operations Console
+    </footer>
+</div>
+
+<script>
+    function runAnalysis() {
+        const responses = [
+            {
+                status: "No active threat detected",
+                severity: "Low",
+                vector: "Cloud activity baseline",
+                recommended_action: "Continue monitoring scheduled jobs and routine access.",
+                affected_components: ["IAM", "Object Storage"],
+                correlation_score: 0.18,
+                timestamp: new Date().toLocaleString(),
+                reference_id: "CS-ALERT-" + Math.floor(Math.random() * 9000 + 1000)
+            },
+            {
+                status: "Suspicious activity observed",
+                severity: "Medium",
+                vector: "User authentication / geolocation",
+                recommended_action: "Review login history, enforce MFA and validate new device activity.",
+                affected_components: ["IAM", "VPN Gateway"],
+                correlation_score: 0.57,
+                timestamp: new Date().toLocaleString(),
+                reference_id: "CS-ALERT-" + Math.floor(Math.random() * 9000 + 1000)
+            },
+            {
+                status: "High-risk behaviour identified",
+                severity: "High",
+                vector: "API gateway traffic spike",
+                recommended_action: "Temporarily restrict suspicious IP ranges, enable WAF rules and open an incident ticket.",
+                affected_components: ["API Gateway", "WAF", "Logging Pipeline"],
+                correlation_score: 0.89,
+                timestamp: new Date().toLocaleString(),
+                reference_id: "CS-ALERT-" + Math.floor(Math.random() * 9000 + 1000)
+            }
+        ];
+
+        const selected = responses[Math.floor(Math.random() * responses.length)];
+
+        // Update JSON output box
+        document.getElementById("apiBox").textContent =
+            JSON.stringify(selected, null, 4);
+
+        // Update metrics
+        document.getElementById("metricAlerts").textContent = "1 active";
+        document.getElementById("metricTime").textContent = selected.timestamp;
+
+        const sev = selected.severity;
+        const sevLabel = document.getElementById("metricSeverity");
+        sevLabel.textContent = sev;
+
+        sevLabel.classList.remove("high", "medium", "low");
+        if (sev === "High") {
+            sevLabel.classList.add("high");
+            document.getElementById("statusDot").style.background = getComputedStyle(document.documentElement).getPropertyValue('--danger');
+            document.getElementById("statusLabel").textContent = "Status: High-priority alert";
+        } else if (sev === "Medium") {
+            sevLabel.classList.add("medium");
+            document.getElementById("statusDot").style.background = getComputedStyle(document.documentElement).getPropertyValue('--warning');
+            document.getElementById("statusLabel").textContent = "Status: Review required";
+        } else {
+            sevLabel.classList.add("low");
+            document.getElementById("statusDot").style.background = getComputedStyle(document.documentElement).getPropertyValue('--success');
+            document.getElementById("statusLabel").textContent = "Status: Monitoring";
+        }
+    }
+</script>
+
+</body>
+</html>
